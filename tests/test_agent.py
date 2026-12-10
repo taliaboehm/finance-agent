@@ -17,7 +17,7 @@ def test_garbage_still_writes_a_report(tmp_path):
     report = json.loads(path.read_text()) # open the report 
     assert report["totals"]["income"] == 11001.25 # ensure totals are correct and flagged rows 
     assert report["totals"]["expenses"] == 4411.30
-    assert len(report["flagged"]) == 20
+    assert len(report["flagged"]) == 23
 
 
 # The LLM says "banana" once, then gives good answers

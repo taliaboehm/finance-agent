@@ -1,0 +1,49 @@
+date,description,amount,category,times_found,found_in,original_rows
+2024-01-01,Salary Deposit,3000.00,Income,2,bank_statement.csv + income.csv,2024-01-01 Salary Deposit | 2024-01-01 Salary
+2024-01-02,Grocery Store,-120.50,Food,2,bank_statement.csv + expenses.csv,2024-01-02 Grocery Store | 2024-01-01 Grocery Store
+2024-01-02,WHOLEFDS MKT #10452,-87.34,,1,transactions_uncategorized.csv,2024-01-02 WHOLEFDS MKT #10452
+2024-01-03,Gas Station,-45.00,Transportation,2,bank_statement.csv + expenses.csv,2024-01-03 Gas Station | 2024-01-02 Gas Station
+2024-01-03,SHELL OIL 5748291,-52.18,,1,transactions_uncategorized.csv,2024-01-03 SHELL OIL 5748291
+2024-01-04,Restaurant,-35.75,Food,2,bank_statement.csv + expenses.csv,2024-01-04 Restaurant | 2024-01-03 Restaurant
+2024-01-04,SQ *BLUE BOTTLE COFFEE,-6.75,Food,1,transactions_uncategorized.csv,2024-01-04 SQ *BLUE BOTTLE COFFEE
+2024-01-05,Amazon Purchase,-89.99,Shopping,2,bank_statement.csv + expenses.csv,2024-01-05 Amazon Purchase | 2024-01-04 Amazon Purchase
+2024-01-05,AMZN MKTP US*AB12C3D4E,-129.99,,1,transactions_uncategorized.csv,2024-01-05 AMZN MKTP US*AB12C3D4E
+2024-01-06,Netflix Subscription,-15.99,Entertainment,3,bank_statement.csv + expenses.csv + transactions_uncategorized.csv,2024-01-06 Netflix Subscription | 2024-01-05 Netflix Subscription | 2024-01-06 Netflix.com
+2024-01-07,Pharmacy,-25.30,Healthcare,2,bank_statement.csv + expenses.csv,2024-01-07 Pharmacy | 2024-01-06 Pharmacy
+2024-01-07,UBER   *TRIP HELP.UBER.COM,-23.40,,1,transactions_uncategorized.csv,2024-01-07 UBER   *TRIP HELP.UBER.COM
+2024-01-08,Uber Ride,-18.50,Transportation,2,bank_statement.csv + expenses.csv,2024-01-08 Uber Ride | 2024-01-07 Uber Ride
+2024-01-08,CVS/PHARMACY #4412,-18.67,Healthcare,1,transactions_uncategorized.csv,2024-01-08 CVS/PHARMACY #4412
+2024-01-09,Coffee Shop,-4.50,Food,2,bank_statement.csv + expenses.csv,2024-01-09 Coffee Shop | 2024-01-08 Coffee Shop
+2024-01-09,TST* JOE'S PIZZA DOWNTOWN,-34.50,,1,transactions_uncategorized.csv,2024-01-09 TST* JOE'S PIZZA DOWNTOWN
+2024-01-10,Home Depot,-156.78,Home,2,bank_statement.csv + expenses.csv,2024-01-10 Home Depot | 2024-01-09 Home Depot
+2024-01-10,Restaurant,-42.00,Food,1,expenses.csv,2024-01-10 Restaurant
+2024-01-10,HOMEDEPOT.COM,-203.45,Home,1,transactions_uncategorized.csv,2024-01-10 HOMEDEPOT.COM
+2024-01-11,Gym Membership,-50.00,Health,2,bank_statement.csv + expenses.csv,2024-01-11 Gym Membership | 2024-01-11 Gym Membership
+2024-01-12,Spotify Subscription,-9.99,Entertainment,3,bank_statement.csv + expenses.csv + transactions_uncategorized.csv,2024-01-12 Spotify Subscription | 2024-01-12 Spotify Subscription | 2024-01-11 Spotify USA
+2024-01-12,PAYPAL *ETSYSHOP,-45.00,Shopping,1,transactions_uncategorized.csv,2024-01-12 PAYPAL *ETSYSHOP
+2024-01-13,Grocery Store,-95.25,Food,2,bank_statement.csv + expenses.csv,2024-01-13 Grocery Store | 2024-01-13 Grocery Store
+2024-01-13,CHECKCARD 1314 SAFEWAY #2910,-64.22,,1,transactions_uncategorized.csv,2024-01-13 CHECKCARD 1314 SAFEWAY #2910
+2024-01-14,Car Insurance,-125.00,Insurance,3,bank_statement.csv + expenses.csv + transactions_uncategorized.csv,2024-01-14 Car Insurance | 2024-01-14 Car Insurance | 2024-01-14 GEICO AUTO INSURANCE
+2024-01-15,Restaurant,-28.50,Food,2,bank_statement.csv + expenses.csv,2024-01-15 Restaurant | 2024-01-15 Restaurant
+2024-01-15,Freelance Payment,500.00,Income,2,bank_statement.csv + income.csv,2024-01-15 Freelance Payment | 2024-01-15 Freelance Work
+2024-01-15,Salary,3000.00,Income,1,income.csv,2024-01-15 Salary
+2024-01-15,DOORDASH*CHIPOTLE,-18.99,,1,transactions_uncategorized.csv,2024-01-15 DOORDASH*CHIPOTLE
+2024-01-16,VENMO *JOHN SMITH,-40.00,,1,transactions_uncategorized.csv,2024-01-16 VENMO *JOHN SMITH
+2024-01-17,ATM WITHDRAWAL 001234,-100.00,,1,transactions_uncategorized.csv,2024-01-17 ATM WITHDRAWAL 001234
+2024-01-18,APPLE.COM/BILL,-2.99,Entertainment,1,transactions_uncategorized.csv,2024-01-18 APPLE.COM/BILL
+2024-01-19,WHOLEFDS MKT #10452,-87.34,,1,transactions_uncategorized.csv,2024-01-19 WHOLEFDS MKT #10452
+2024-01-20,Consulting Fee,750.00,Income,2,bank_statement.csv + income.csv,2024-01-20 Consulting Fee | 2024-01-20 Consulting
+2024-01-20,TRANSFER TO SAVINGS,-500.00,,1,transactions_uncategorized.csv,2024-01-20 TRANSFER TO SAVINGS
+2024-01-21,POS DEBIT THE HOME DEPOT 123,-89.00,,1,transactions_uncategorized.csv,2024-01-21 POS DEBIT THE HOME DEPOT 123
+2024-01-22,ZELLE PAYMENT TO LANDLORD,-1800.00,,1,transactions_uncategorized.csv,2024-01-22 ZELLE PAYMENT TO LANDLORD
+2024-01-23,STARBUCKS STORE 11234,-5.45,Food,1,transactions_uncategorized.csv,2024-01-23 STARBUCKS STORE 11234
+2024-01-24,UNKNOWN MERCHANT 998877,-12.00,,1,transactions_uncategorized.csv,2024-01-24 UNKNOWN MERCHANT 998877
+2024-01-25,Dividend Payment,150.00,Income,2,bank_statement.csv + income.csv,2024-01-25 Dividend Payment | 2024-01-25 Dividend Payment
+2024-01-25,Refund AMAZON.COM,34.99,,1,transactions_uncategorized.csv,2024-01-25 Refund AMAZON.COM
+2024-01-26,ACH CREDIT PAYROLL ACME CORP,3200.00,,1,transactions_uncategorized.csv,2024-01-26 ACH CREDIT PAYROLL ACME CORP
+2024-01-27,COMCAST CABLE COMM,-89.99,Utilities,1,transactions_uncategorized.csv,2024-01-27 COMCAST CABLE COMM
+2024-01-28,LYFT *RIDE,-15.20,,1,transactions_uncategorized.csv,2024-01-28 LYFT *RIDE
+2024-01-29,COSTCO WHSE #0421,-156.78,,1,transactions_uncategorized.csv,2024-01-29 COSTCO WHSE #0421
+2024-01-30,Freelance Work,400.00,Income,1,income.csv,2024-01-30 Freelance Work
+2024-01-30,INTEREST CREDIT,1.25,,1,transactions_uncategorized.csv,2024-01-30 INTEREST CREDIT
+2024-01-31,PENDING AUTH TARGET T-8821,-0.00,,1,transactions_uncategorized.csv,2024-01-31 PENDING AUTH TARGET T-8821

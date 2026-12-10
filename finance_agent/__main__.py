@@ -21,7 +21,7 @@ def main():
 
     try:
         # Steps 1 to 4: prepare.py. Load, clean and merge the data
-        transactions, flagged = prepare(Path(options.data))
+        transactions, flagged = prepare(Path(options.data), Path(options.out).with_name("merged.csv"))
 
         # Choose which LLM to use, from llm.py
         if options.llm == "ollama":
@@ -32,6 +32,7 @@ def main():
             llm = FakeLLM(["banana"])
 
         # Steps 5-7: agent.py. Llama picks which tools to run
+        print("\nAGENT (agent.py): the LLM picks which tool to run")
         run_agent(transactions, flagged, Path(options.out), llm)
     except Exception as error:
         print(f"Could not finish: {error}")

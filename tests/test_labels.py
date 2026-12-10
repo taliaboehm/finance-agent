@@ -3,7 +3,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from finance_agent.labels import flag_transfers, is_valid_label, label_income, split_pending
+from finance_agent.labels import flag_missing_from_bank, flag_transfers, is_valid_label, label_income, split_pending
 from finance_agent.load import BANK, CARD, EXPENSES, INCOME, Transaction, load_all
 from finance_agent.match import merge
 
@@ -78,3 +78,11 @@ def test_sample_data_leaves_19_rows_for_the_llm():
     blank = Counter(r.source for r in kept if r.category == "")
     assert blank == {CARD: 19}
     assert all(r.category for r in kept if r.source == BANK)
+
+
+# Income and expenses with no matching bank row are flagged, but still kept
+def test_sample_data_flags_three_rows_missing_from_the_bank():
+    flagged = flag_missing_from_bank(merge(load_all(DATA)))
+    print("\nFlagged:", flagged)
+    names = sorted(flag["description"] for flag in flagged)
+    assert names == ["Freelance Work", "Restaurant", "Salary"]

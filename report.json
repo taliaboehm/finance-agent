@@ -24,6 +24,18 @@
       "reason": "Zero amount, not charged yet"
     },
     {
+      "description": "Restaurant",
+      "reason": "Not in the bank statement, but counted (2024-01-10, -42.00)"
+    },
+    {
+      "description": "Salary",
+      "reason": "Not in the bank statement, but counted (2024-01-15, 3000.00)"
+    },
+    {
+      "description": "Freelance Work",
+      "reason": "Not in the bank statement, but counted (2024-01-30, 400.00)"
+    },
+    {
       "description": "TRANSFER TO SAVINGS",
       "reason": "Labeled Transfer, not counted as spending"
     }

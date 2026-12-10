@@ -89,17 +89,30 @@ The bank statement is the main file, because its running balance adds up on ever
 2. The bank date is 0 to 3 days later.
 3. The descriptions share a word of three or more letters.
 
-- **Overlapping files:** matching rows are merged, so each purchase is counted once. This takes the 69 rows down to 48.
-- **Duplicate-looking charge:** both Whole Foods charges are kept, because they are 17 days apart in the same file.
+**How duplicates are handled:** the bank row is kept and the matching copies are dropped, so each transaction is counted once. If the bank row has no category, it takes one from a copy. Example: Netflix is in three files, so three rows become one, with the category Entertainment. In total, 18 transactions had duplicates, and 69 rows become 48.
+
+- **Same amount, different purchase:** kept. Home Depot and Costco both charged $156.78, but share no words and are 19 days apart.
+- **Same charge twice in one file:** kept. The two Whole Foods charges are 17 days apart, so they look like two trips.
+- **Checking the duplicates:** each run prints the duplicates and saves `merged.csv`, which lists the merged rows before the LLM labels them, with the files and original rows behind each one.
+- **Testing the approach:** I also compared all four files with each other, not just with the bank, and got exactly the same 48 rows and totals.
 
 ### Labeling (`labels.py` and `categorize.py`)
 
 - **Blank categories:** existing labels are kept. Code labels the `income.csv` rows as Income, and the LLM labels the rest.
 - **Refund:** the LLM labels it by store, and code subtracts it from that category. It is money returned, not income.
-- **Transfer:** left out of income and expenses, because the money moved but was not spent. It is flagged for review.
-- **$0 pending charge:** left out and flagged, because nothing has been charged yet.
+- **Transfer:** left out of income and expenses, because the money moved but was not spent.
+- **$0 pending charge:** left out, because nothing has been charged yet.
 
 **Allowed labels:** Food, Transportation, Shopping, Entertainment, Healthcare, Health, Home, Housing, Insurance, Utilities, Income, Transfer, Other.
+
+### Flagging
+
+Flagged rows are listed in `report.json` with a reason, so a person can check them. Code flags:
+
+- **$0 pending charges:** not counted.
+- **Transfers:** not counted. They are flagged because a wrong Transfer label would hide real spending.
+- **Income or expenses that are not in the bank statement:** still counted, because they could be from another account. There are three: a $3,000 salary, $400 of freelance work and a $42 restaurant bill.
+- **Rows the LLM could not label:** still counted, as Income or Uncategorized.
 
 ### Edge cases
 

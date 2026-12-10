@@ -1,10 +1,11 @@
+import csv
 from collections import Counter
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
 from finance_agent.load import BANK, CARD, EXPENSES, INCOME, Transaction, load_all
-from finance_agent.match import is_match, merge, words
+from finance_agent.match import is_match, merge, save_merged, words
 
 DATA = Path(__file__).parent.parent / "sample_data"
 
@@ -63,3 +64,14 @@ def test_merge_on_the_sample_data():
     print("\n69 rows in,", len(merged), "out:", Counter(r.source for r in merged))
     assert Counter(r.source for r in merged) == {BANK: 18, EXPENSES: 1, INCOME: 2, CARD: 27}
     assert sum(r.description.startswith("WHOLEFDS") for r in merged) == 2
+
+
+# merged.csv has one line per merged row and lists every file it was found in
+def test_save_merged_shows_the_duplicates(tmp_path):
+    path = tmp_path / "merged.csv"
+    save_merged(merge(load_all(DATA)), path)
+    with open(path, newline="") as f:
+        lines = list(csv.DictReader(f))
+    print("\nTimes found:", Counter(line["times_found"] for line in lines))
+    assert len(lines) == 48
+    assert sum(int(line["times_found"]) for line in lines) == 69

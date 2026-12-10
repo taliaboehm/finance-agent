@@ -1,6 +1,8 @@
 """Merge rows that are the same transaction in more than one file. No LLM here."""
 
+import csv
 import re
+from pathlib import Path
 
 from finance_agent.load import BANK, Transaction
 
@@ -28,10 +30,11 @@ def merge(files: dict[str, list[Transaction]]) -> list[Transaction]:
                 if matches:
                     closest = max(matches, key=lambda row: row.date) # pick the match with the closest date to bank data
                     unmatched.remove(closest) # remove from unmatched data
+                    bank.duplicates.append(closest) # remember the duplicate, so merged.csv can show it
                     if bank.category == "": # if bank row has empty category, copy category from the match 
                         bank.category = closest.category
 
-            merged.extend(unmatched) # keep the rows that had no match
+            merged.extend(unmatched) # keep the rows that had no match in banking data 
 
     return merged
 
@@ -56,3 +59,21 @@ def words(description: str) -> set[str]:
     upper_description = description.upper()
     found = re.findall(r"[A-Z]{3,}", upper_description) # tokenize words 3 or more letters 
     return set(found)
+
+
+# Step 4: Save the merged rows so a person can check them
+def save_merged(merged: list[Transaction], path: Path) -> None:
+    """Write one line per merged row, with the files and original rows it came from."""
+    with open(path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["date", "description", "amount", "category", "times_found", "found_in", "original_rows"])
+        for row in sorted(merged, key=lambda row: row.date):
+            sources = []
+            originals = []
+            for copy in [row] + row.duplicates:
+                sources.append(copy.source)
+                originals.append(f"{copy.date} {copy.description}")
+            writer.writerow([
+                row.date, row.description, row.amount, row.category,
+                len(sources), " + ".join(sources), " | ".join(originals),
+            ])

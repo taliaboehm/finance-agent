@@ -1,6 +1,6 @@
 """Label what the files already tell us, and check what the LLM suggests."""
 
-from finance_agent.load import INCOME, Transaction
+from finance_agent.load import EXPENSES, INCOME, Transaction
 from finance_agent.match import words
 
 INCOME_LABEL = "Income"
@@ -45,7 +45,18 @@ def split_pending(transactions: list[Transaction]) -> tuple[list[Transaction], l
     return kept, flagged #return kept and flagged transactions
 
 
-# Step 3: Check each label the LLM suggests
+# Step 3: Flag income and expenses that are not in the bank statement (runs after merge)
+def flag_missing_from_bank(transactions: list[Transaction]) -> list[dict]:
+    """Return a flag for each income.csv or expenses.csv row that matched no bank row."""
+    flagged = []
+    for row in transactions: # go through each MERGED row 
+        if row.source == INCOME or row.source == EXPENSES: # did this row come from income or expenses?
+            reason = f"Not in the bank statement, but counted ({row.date}, {row.amount})" # flag if there is no matching transaction in Bank
+            flagged.append({"description": row.description, "reason": reason})
+    return flagged
+
+
+# Step 4: Check each label the LLM suggests
 def is_valid_label(transaction: Transaction, label: str) -> bool:
     """Check an LLM label: it must be on the list, and Income needs a positive amount."""
 
@@ -57,7 +68,7 @@ def is_valid_label(transaction: Transaction, label: str) -> bool:
     return valid # return True or False for the label (Valid == True)
 
 
-# Step 4: Flag transfers for a person to check
+# Step 5: Flag transfers for a person to check
 def flag_transfers(transactions: list[Transaction]) -> list[dict]:
     """Return a flag for each Transfer row, so a person can check it."""
     

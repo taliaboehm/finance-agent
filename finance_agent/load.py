@@ -1,7 +1,7 @@
 """Read the four CSV files into one common shape. No LLM here."""
 
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -25,6 +25,7 @@ class Transaction:
     amount: Decimal
     category: str  # "" means no category yet
     source: str  # the file the row came from
+    duplicates: list = field(default_factory=list)  # matching rows from other files, added by merge
 
 
 # Step 1: Go through the four files
