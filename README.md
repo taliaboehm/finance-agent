@@ -170,7 +170,7 @@ Flagged rows are listed in `report.json` with a reason, so a person can check th
 
 - **Overview:** run the agent in replay mode and show the LLM choosing each tool.
 - **Trace two transactions:** run `python -m finance_agent.trace "SHELL OIL"` (labeled by the LLM), then `"FREELANCE"` (duplicates handled by code). The table below follows both.
-- **Totals:** show `compute_totals` in `tools/totals.py`, where Python computes the totals from the CSV amounts. The LLM can see the totals and writes the summary from them, but it cannot change them. Before the report is saved, `write_report.py` checks that every number in the summary matches a computed value. If one does not, code replaces the summary with a plain list of the totals.
+- **Totals:** show `compute_totals` in `tools/totals.py`, where Python computes the totals from the CSV amounts. The LLM can see the totals and writes the summary from them, but it cannot change them. Before the report is saved, `write_report.py` checks that every number in the summary matches a computed value. If one does not, code replaces the summary with a plain list of the totals. To show the check working, run `python -m pytest tests/test_write_report.py -k wrong -s`, where the LLM makes up an income of $9,999.00 and code replaces the summary.
 - **Break it:** run `python -m finance_agent --llm garbage --out garbage_report.json`, where every reply is "banana", and show that a report still gets written. Then run `python -m pytest tests/test_agent.py -k recovers -s`, where only the first choice is "banana" and the agent recovers by itself.
 - **What I changed:** the Home Depot prompt rule that fixed one label and broke five others.
 
