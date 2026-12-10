@@ -69,7 +69,7 @@ An unknown tool or an unreadable reply counts as a step, and the LLM is told whi
 
 ## Time spent
 
-About 4 to 5 hours.
+About 5 to 6 hours.
 
 ## Data-cleaning rules
 
@@ -156,7 +156,8 @@ Flagged rows are listed in `report.json` with a reason, so a person can check th
 - **Rejected keyword rules for refunds and transfers:** Claude proposed labeling these by the words "refund" and "transfer". I pushed back because that would not hold up on a larger dataset, and suggested the LLM instead. In a test, Llama correctly labeled made-up rows that could break the keyword rules, like `WIRE TRANSFER TO LANDLORD` (rent).
 - **Changed who writes the report summary:** code filled in a fixed summary at first. I had the LLM write it, and code checks every number. If the LLM fails or uses a wrong number, the report falls back to a summary written by code.
 - **Refined the prompts by testing them:** rules for refunds, transfers and cash raised correct labels from 15 to 18 out of 19. A rule to fix the last one, Home Depot, broke five others, so I removed it.
-- **Simplified the Ollama call:** I replaced a long hand-written request with `ChatOllama`.
+- **Questioned the duplicate matching:** I was not sure that comparing only with the bank was robust enough. I had Claude compare all four files with each other, which gave the same result. I also had it add `merged.csv`, the list of duplicates in the output, and flags for rows that are not in the bank.
+- **Simplified the Ollama call:** I replaced a long hand-written request with `ChatOllama` (LangChain tool).
 
 **Design decisions that are mine:**
 
@@ -178,7 +179,7 @@ Flagged rows are listed in `report.json` with a reason, so a person can check th
 | 1. `load_all` | `load.py` | `01/03/2024` becomes `2024-01-03`; no category | Read from the bank and income files; no category in either |
 | 2. `label_income` | `labels.py` | No change, not in `income.csv` | The category of the `income.csv` row is set to "Income" |
 | 3. `merge` | `match.py` | No change, no duplicate | The two rows become one, and the bank row gets the category "Income" |
-| 4. `split_pending` | `labels.py` | No change, not zero | No change, not zero |
+| 4. `split_pending` and `flag_missing_from_bank` | `labels.py` | No change, not zero and not from the income or expenses file | No change, not zero and found in the bank. The separate $400 payment is flagged |
 | 5. `categorize_batch` | `categorize.py` | The LLM picks the category "Transportation", and code checks it | No change, already labeled |
 | 6. `compute_totals` | `totals.py` | Added to expenses | Added to income |
 | 7. `write_report` | `write_report.py` | Saved in `report.json` | Saved in `report.json` |
