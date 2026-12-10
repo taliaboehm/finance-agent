@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" height="600" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Agent structure: prepare the data, the LLM chooses a tool, code runs it, then next_step repeats, ends or uses the backup">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="600" fill="#ffffff"/>
+
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M280 88 V126"/>
+    <path d="M280 192 V230"/>
+    <path d="M280 296 V334"/>
+    <path d="M280 446 V518"/>
+    <path d="M170 390 H70 V160 H148"/>
+    <path d="M390 390 H478"/>
+    <path d="M600 422 V543 H352"/>
+  </g>
+  <path d="M410 264 H478" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <g stroke-width="2">
+    <rect x="150" y="24" width="260" height="64" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <rect x="150" y="128" width="260" height="64" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="150" y="232" width="260" height="64" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <path d="M280 336 L390 390 L280 444 L170 390 z" fill="#fef9c3" stroke="#a16207"/>
+    <rect x="480" y="210" width="240" height="108" rx="8" fill="#ffffff" stroke="#2563eb"/>
+    <rect x="480" y="358" width="240" height="64" rx="8" fill="#ffedd5" stroke="#c2410c"/>
+    <rect x="210" y="520" width="140" height="46" rx="23" fill="#dcfce7" stroke="#15803d"/>
+  </g>
+
+  <g text-anchor="middle" fill="#0f172a" font-size="16" font-weight="bold">
+    <text x="280" y="52">prepare.py</text>
+    <text x="280" y="156">choose_tool (node)</text>
+    <text x="280" y="260">run_tool (node)</text>
+    <text x="280" y="388">next_step</text>
+    <text x="600" y="234">Tools</text>
+    <text x="600" y="386">backup (node)</text>
+    <text x="280" y="548">END</text>
+  </g>
+  <g text-anchor="middle" fill="#334155" font-size="13">
+    <text x="280" y="73">load, clean and merge the CSVs</text>
+    <text x="280" y="177">the LLM picks a tool</text>
+    <text x="280" y="281">code runs the tool</text>
+    <text x="280" y="406">conditional edge</text>
+    <text x="600" y="258">categorize_batch</text>
+    <text x="600" y="280">compute_totals</text>
+    <text x="600" y="302">write_report</text>
+    <text x="600" y="407">code finishes the report</text>
+    <text x="444" y="254">runs one</text>
+    <text x="434" y="380">8 steps used</text>
+    <text x="120" y="380">not finished</text>
+  </g>
+  <text x="290" y="486" fill="#334155" font-size="13">report written</text>
+</svg>
