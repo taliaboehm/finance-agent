@@ -153,7 +153,7 @@ An unknown tool or an unreadable reply counts as a step, and the LLM is told whi
 - **Overview:** run the agent in replay mode and show the LLM choosing each tool.
 - **Trace two transactions:** run `python -m finance_agent.trace "SHELL OIL"` (labeled by the LLM), then `"FREELANCE"` (duplicates handled by code). The table below follows both.
 - **Totals:** show `compute_totals` in `tools/totals.py`, and explain why no number from the LLM can reach it.
-- **Break it:** run `--llm garbage`, where every reply is "banana", and show that a report still gets written.
+- **Break it:** run `python -m finance_agent --llm garbage --out garbage_report.json`, where every reply is "banana", and show that a report still gets written.
 - **What I changed:** the Home Depot prompt rule that fixed one label and broke five others.
 
 | Step | File | Shell Oil, $52.18 | Freelance, $500 |
