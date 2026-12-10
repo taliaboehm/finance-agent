@@ -24,7 +24,6 @@ ALLOWED_LABELS = [
     "Other",
 ]
 
-
 # Step 1: Label the income.csv rows (runs before merge)
 def label_income(files: dict[str, list[Transaction]]) -> None:
     """Label every income.csv row as Income. Run before merge, which copies it to the bank rows."""

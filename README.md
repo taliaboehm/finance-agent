@@ -152,17 +152,17 @@ An unknown tool or an unreadable reply counts as a step, and the LLM is told whi
 
 - **Overview:** run the agent in replay mode and show the LLM choosing each tool.
 - **Trace two transactions:** run `python -m finance_agent.trace "SHELL OIL"` (labeled by the LLM), then `"FREELANCE"` (duplicates handled by code). The table below follows both.
-- **Totals:** show `compute_totals` in `tools/totals.py`, and explain why no number from the LLM can reach it.
+- **Totals:** show `compute_totals` in `tools/totals.py`, where Python computes the totals from the CSV amounts. The LLM can see the totals and writes the summary from them, but it cannot change them. Before the report is saved, `write_report.py` checks that every number in the summary matches a computed value. If one does not, code replaces the summary with a plain list of the totals.
 - **Break it:** run `python -m finance_agent --llm garbage --out garbage_report.json`, where every reply is "banana", and show that a report still gets written.
 - **What I changed:** the Home Depot prompt rule that fixed one label and broke five others.
 
 | Step | File | Shell Oil, $52.18 | Freelance, $500 |
 | --- | --- | --- | --- |
 | 1. `load_all` | `load.py` | `01/03/2024` becomes `2024-01-03`; no category | Read from the bank and income files; no category in either |
-| 2. `label_income` | `labels.py` | No change, not in `income.csv` | The `income.csv` row becomes Income |
-| 3. `merge` | `match.py` | No change, no duplicate | Two rows become one, and the bank row copies Income |
+| 2. `label_income` | `labels.py` | No change, not in `income.csv` | The category of the `income.csv` row is set to "Income" |
+| 3. `merge` | `match.py` | No change, no duplicate | The two rows become one, and the bank row gets the category "Income" |
 | 4. `split_pending` | `labels.py` | No change, not zero | No change, not zero |
-| 5. `categorize_batch` | `categorize.py` | The LLM picks Transportation, and code checks it | No change, already labeled |
+| 5. `categorize_batch` | `categorize.py` | The LLM picks the category "Transportation", and code checks it | No change, already labeled |
 | 6. `compute_totals` | `totals.py` | Added to expenses | Added to income |
 | 7. `write_report` | `write_report.py` | Saved in `report.json` | Saved in `report.json` |
 
